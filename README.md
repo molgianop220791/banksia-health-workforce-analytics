@@ -1,6 +1,6 @@
 # Banksia Health Group: Workforce Movement Analytics
 
-A Power BI report that explains how a +16,000-person health workforce changed in one month, where turnover is concentrated, and which numbers should not be trusted yet.
+A Power BI report that explains how a 16,000-person++ health workforce changed in one month, where turnover is concentrated, and which numbers should not be trusted yet.
 
 **Tools:** Power BI (PBIP), DAX, Power Query (M), SQL Server, Excel, Git
 
@@ -118,4 +118,4 @@ The source data is not included, so the report opens without values. The screens
 
 ## About
 
-Portfolio project by [molgianop220791](https://github.com/molgianop220791), based on a training case study. The dataset and course guides belong to the training provider and are not published here.
+Portfolio project by [Muhammad Olgiano Paellorisky](https://github.com/molgianop220791), based on a training case study. The dataset and course guides belong to the training provider and are not published here.
