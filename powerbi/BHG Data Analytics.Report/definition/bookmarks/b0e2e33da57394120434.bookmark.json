@@ -1,0 +1,648 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "BM_Reset4",
+  "name": "b0e2e33da57394120434",
+  "options": {
+    "targetVisualNames": [],
+    "suppressDisplay": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "97231ee3f2df7f8a1a14",
+    "sections": {
+      "97231ee3f2df7f8a1a14": {
+        "visualContainers": {
+          "20f467c3e1ce358d4822": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "6e958cb519d05f45ff51",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Outsourced Workforce"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "cardVisual",
+              "objects": {}
+            }
+          },
+          "41853995034399937cd3": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "a61ce7cb869943af8239",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Direct Workforce"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "cardVisual",
+              "objects": {}
+            }
+          },
+          "45517c7a00f21dac5650": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "a13faf338f1ec2afc94a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Reconciliation Status"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "cardVisual",
+              "objects": {}
+            }
+          },
+          "4d03be06281bd5f7aac3": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "8c895faa6fc8df422285",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Clinical Share"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "cardVisual",
+              "objects": {}
+            }
+          },
+          "504130bff9fc4b6e237c": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "59e86f175968ea3d05e9": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "4e86ec6140ce86adc5b3",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Outsourced Dependency"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "cardVisual",
+              "objects": {}
+            }
+          },
+          "68ad9f4066ec0cae4c86": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "85b4cb7a7ad33a72b3e1": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "c567fc3aa59d39f9ab0c",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "EmploymentType"
+                        }
+                      },
+                      "Property": "Employment Type"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "3eab37835ec03b4f539d",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Closing Headcount"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "4c23859c6765fa83f7c4",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "EmploymentType"
+                        }
+                      },
+                      "Property": "Workforce Type"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "barChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Closing Headcount"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "EmploymentType"
+                        }
+                      },
+                      "Property": "Employment Type"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "95f8ab0bc2596dd52236": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "6018164cbd3bd7b0d287",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "EmploymentType"
+                        }
+                      },
+                      "Property": "Workforce Type"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ff3fac8c46a800348680",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Closing Headcount"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "18f9c0095fcb9f7d291a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Commencement Rate"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "7226ca556e6b2a7d0e48",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Turnover Rate"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "clusteredColumnChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Commencement Rate"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "EmploymentType"
+                        }
+                      },
+                      "Property": "Workforce Type"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "b08e1d2801d307b78aaa": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "b0b96bdaeb46485c56e2": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "b70664c278788ed68a86": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "102f3d343261e2c29582",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Division"
+                        }
+                      },
+                      "Property": "Division Type"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "653e1ef745103dd35ff1",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Closing Headcount"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "donutChart",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Division"
+                        }
+                      },
+                      "Property": "Division Type"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "c3363df789b9e0c8d54b": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "268db5c1ccdcacd82e9f",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Period"
+                            }
+                          },
+                          "Property": "Period Name"
+                        }
+                      },
+                      "Function": 3
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "cardVisual",
+              "objects": {}
+            }
+          },
+          "d5045a53d01c5ca91290": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "dbbb70eb306fb952f10d": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "e857819d64fc10403282": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "7429ca40ef91cd3f05e6",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "EmploymentType"
+                        }
+                      },
+                      "Property": "Employment Type"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "46d64028dff2450114de",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Closing Headcount"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a25b45365132edf717a9",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Commencements"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e8591ba741f5cb3c4ae5",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Separations"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d0d5e0f26c44779e551a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Turnover Rate"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2d66f22a0cf95c343655",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Turnover Data Reliable"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {}
+            }
+          },
+          "fc9da6de4a8f56be9881": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "a435f1d8a02e46169256",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Division"
+                        }
+                      },
+                      "Property": "Care Setting"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "920711814007e753ef69",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Closing Headcount"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "36d06c352d67ebccb210",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "EmploymentType"
+                        }
+                      },
+                      "Property": "Workforce Type"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "hundredPercentStackedBarChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Closing Headcount"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Division"
+                        }
+                      },
+                      "Property": "Care Setting"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "true"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

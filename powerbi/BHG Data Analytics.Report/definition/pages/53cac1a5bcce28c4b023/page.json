@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "53cac1a5bcce28c4b023",
+  "displayName": "Site and Division Detail",
+  "displayOption": "FitToPage",
+  "height": 900,
+  "width": 1600,
+  "visualInteractions": [
+    {
+      "source": "ff5c95f04ef4e90ea71e",
+      "target": "8f5e505c1e597262140c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ff5c95f04ef4e90ea71e",
+      "target": "cb598d66ec1cc75c4434",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8f5e505c1e597262140c",
+      "target": "ff5c95f04ef4e90ea71e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8f5e505c1e597262140c",
+      "target": "cb598d66ec1cc75c4434",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cb598d66ec1cc75c4434",
+      "target": "ff5c95f04ef4e90ea71e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cb598d66ec1cc75c4434",
+      "target": "8f5e505c1e597262140c",
+      "type": "NoFilter"
+    }
+  ]
+}

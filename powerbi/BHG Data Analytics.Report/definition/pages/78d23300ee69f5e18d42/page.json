@@ -1,0 +1,160 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "78d23300ee69f5e18d42",
+  "displayName": "Turnover and Retention",
+  "displayOption": "FitToPage",
+  "height": 900,
+  "width": 1600,
+  "visualInteractions": [
+    {
+      "source": "e3423c668079f304bfa6",
+      "target": "65603a2b06bfefeb2770",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "e3423c668079f304bfa6",
+      "target": "a8c062e856ff13eb4fda",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "e3423c668079f304bfa6",
+      "target": "428759ada4632b7ae672",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "e3423c668079f304bfa6",
+      "target": "ef80529270b85a07f3d2",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "e3423c668079f304bfa6",
+      "target": "4a0d00ea3296f9e45bb4",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "65603a2b06bfefeb2770",
+      "target": "e3423c668079f304bfa6",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "65603a2b06bfefeb2770",
+      "target": "a8c062e856ff13eb4fda",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "65603a2b06bfefeb2770",
+      "target": "428759ada4632b7ae672",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "65603a2b06bfefeb2770",
+      "target": "ef80529270b85a07f3d2",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "65603a2b06bfefeb2770",
+      "target": "4a0d00ea3296f9e45bb4",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "a8c062e856ff13eb4fda",
+      "target": "e3423c668079f304bfa6",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "a8c062e856ff13eb4fda",
+      "target": "65603a2b06bfefeb2770",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "a8c062e856ff13eb4fda",
+      "target": "428759ada4632b7ae672",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "a8c062e856ff13eb4fda",
+      "target": "ef80529270b85a07f3d2",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "a8c062e856ff13eb4fda",
+      "target": "4a0d00ea3296f9e45bb4",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "428759ada4632b7ae672",
+      "target": "e3423c668079f304bfa6",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "428759ada4632b7ae672",
+      "target": "65603a2b06bfefeb2770",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "428759ada4632b7ae672",
+      "target": "a8c062e856ff13eb4fda",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "428759ada4632b7ae672",
+      "target": "ef80529270b85a07f3d2",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "428759ada4632b7ae672",
+      "target": "4a0d00ea3296f9e45bb4",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "ef80529270b85a07f3d2",
+      "target": "e3423c668079f304bfa6",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "ef80529270b85a07f3d2",
+      "target": "65603a2b06bfefeb2770",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "ef80529270b85a07f3d2",
+      "target": "a8c062e856ff13eb4fda",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "ef80529270b85a07f3d2",
+      "target": "428759ada4632b7ae672",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "ef80529270b85a07f3d2",
+      "target": "4a0d00ea3296f9e45bb4",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "4a0d00ea3296f9e45bb4",
+      "target": "e3423c668079f304bfa6",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "4a0d00ea3296f9e45bb4",
+      "target": "65603a2b06bfefeb2770",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "4a0d00ea3296f9e45bb4",
+      "target": "a8c062e856ff13eb4fda",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "4a0d00ea3296f9e45bb4",
+      "target": "428759ada4632b7ae672",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "4a0d00ea3296f9e45bb4",
+      "target": "ef80529270b85a07f3d2",
+      "type": "HighlightFilter"
+    }
+  ]
+}

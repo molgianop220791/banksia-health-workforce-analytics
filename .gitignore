@@ -1,0 +1,24 @@
+# Power BI local state (holds cached data and personal settings)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+*.pbix
+*.pbit
+
+# Source data and course material are not published
+data/
+*.xlsx
+*.xls
+*.csv
+*.docx
+*.bak
+
+# Secrets and local config
+.env
+*.local.*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+.vscode/

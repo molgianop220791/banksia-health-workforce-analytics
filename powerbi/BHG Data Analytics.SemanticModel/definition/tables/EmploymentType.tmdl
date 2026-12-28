@@ -1,0 +1,68 @@
+table EmploymentType
+	lineageTag: 8baac845-6a7c-4bc3-9dca-b0651d82bdbd
+
+	column 'Emp Category'
+		dataType: string
+		isHidden
+		lineageTag: e9550219-a181-4bcd-a010-20baabab7cc8
+		summarizeBy: none
+		sourceColumn: Emp Category
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Employment Type'
+		dataType: string
+		lineageTag: fc17f9f6-0273-41de-a64a-546a8cf0bcb7
+		summarizeBy: none
+		sourceColumn: Employment Type
+		sortByColumn: 'Emp Sort'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Workforce Type'
+		dataType: string
+		lineageTag: 4fa45804-a58d-4b10-8acd-39aeea92dba7
+		summarizeBy: none
+		sourceColumn: Workforce Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Instrument
+		dataType: string
+		lineageTag: 09a0f115-cfc4-4a9d-aba4-39b15d80049d
+		summarizeBy: none
+		sourceColumn: Instrument
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Emp Sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 71eee4b9-6c0b-4635-bf67-83722222a185
+		summarizeBy: none
+		sourceColumn: Emp Sort
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition EmploymentType = m
+		mode: import
+		queryGroup: '03 Dimension'
+		source =
+				let
+				  Source = src_MappingBook,
+				  #"Navigation 1" = Source{[Item = "Employment Type Mapping", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(#"Navigation 1", [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Emp Category", type text}, {"BHG_EMPLOYMENT_TYPE", type text}, {"BHG_WORKFORCE_TYPE", type text}, {"BHG_INSTRUMENT", type text}, {"BHG_EMP_SORT", Int64.Type}}, "en-US"),
+				  #"Renamed columns" = Table.RenameColumns(#"Changed column type", {{"BHG_EMPLOYMENT_TYPE", "Employment Type"}, {"BHG_WORKFORCE_TYPE", "Workforce Type"}, {"BHG_INSTRUMENT", "Instrument"}, {"BHG_EMP_SORT", "Emp Sort"}})
+				in
+				  #"Renamed columns"
+
+	annotation PBI_ResultType = Table
+

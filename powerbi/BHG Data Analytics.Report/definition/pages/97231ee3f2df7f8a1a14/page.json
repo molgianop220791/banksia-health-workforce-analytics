@@ -1,0 +1,55 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "97231ee3f2df7f8a1a14",
+  "displayName": "Workforce Composition and Risk",
+  "displayOption": "FitToPage",
+  "height": 900,
+  "width": 1600,
+  "visualInteractions": [
+    {
+      "source": "fc9da6de4a8f56be9881",
+      "target": "dbbb70eb306fb952f10d",
+      "type": "DataFilter"
+    },
+    {
+      "source": "fc9da6de4a8f56be9881",
+      "target": "20f467c3e1ce358d4822",
+      "type": "DataFilter"
+    },
+    {
+      "source": "fc9da6de4a8f56be9881",
+      "target": "59e86f175968ea3d05e9",
+      "type": "DataFilter"
+    },
+    {
+      "source": "fc9da6de4a8f56be9881",
+      "target": "41853995034399937cd3",
+      "type": "DataFilter"
+    },
+    {
+      "source": "fc9da6de4a8f56be9881",
+      "target": "4d03be06281bd5f7aac3",
+      "type": "DataFilter"
+    },
+    {
+      "source": "fc9da6de4a8f56be9881",
+      "target": "85b4cb7a7ad33a72b3e1",
+      "type": "DataFilter"
+    },
+    {
+      "source": "fc9da6de4a8f56be9881",
+      "target": "b70664c278788ed68a86",
+      "type": "DataFilter"
+    },
+    {
+      "source": "fc9da6de4a8f56be9881",
+      "target": "95f8ab0bc2596dd52236",
+      "type": "DataFilter"
+    },
+    {
+      "source": "fc9da6de4a8f56be9881",
+      "target": "e857819d64fc10403282",
+      "type": "DataFilter"
+    }
+  ]
+}

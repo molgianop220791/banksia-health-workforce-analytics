@@ -1,0 +1,95 @@
+table Grade
+	lineageTag: f370c9d4-9642-4063-99c3-59906591c227
+
+	column Grade
+		dataType: string
+		isHidden
+		lineageTag: 92c663ef-c31b-4a72-9c25-92b4f19867d8
+		summarizeBy: none
+		sourceColumn: Grade
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Classification
+		dataType: string
+		lineageTag: 55dae051-dcff-4676-ac74-5a68df037b5d
+		summarizeBy: none
+		sourceColumn: Classification
+		sortByColumn: 'Grade Level'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Grade Band'
+		dataType: string
+		lineageTag: 4b61e259-3917-486b-8d53-f1363dfa5d09
+		summarizeBy: none
+		sourceColumn: Grade Band
+		sortByColumn: 'Grade Band Sort'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Grade Level'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2fa825d3-0db7-4c1c-aa64-4a3e224d5478
+		summarizeBy: none
+		sourceColumn: Grade Level
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Workforce Type'
+		dataType: string
+		lineageTag: 87b9a17c-3394-43ed-9120-2d518bcf25d4
+		summarizeBy: none
+		sourceColumn: Workforce Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Grade Band Sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 59a29279-73e8-4df6-b288-a010e1c135dd
+		summarizeBy: none
+		sourceColumn: Grade Band Sort
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Grade = m
+		mode: import
+		queryGroup: '03 Dimension'
+		source =
+				let
+				    Source = src_MappingBook,
+				    Sheet = Table.PromoteHeaders(Source{[Item="Grade Mapping", Kind="Sheet"]}[Data], [PromoteAllScalars=true]),
+				    Renamed = Table.RenameColumns(Sheet, {
+				        {"BHG_CLASSIFICATION", "Classification"},
+				        {"BHG_GRADE_BAND", "Grade Band"},
+				        {"BHG_GRADE_LEVEL", "Grade Level"},
+				        {"BHG_WORKFORCE_TYPE", "Workforce Type"}
+				    }),
+				    Typed = Table.TransformColumnTypes(Renamed, {
+				        {"Grade", type text}, {"Classification", type text}, {"Grade Band", type text},
+				        {"Grade Level", Int64.Type}, {"Workforce Type", type text}
+				    }),
+				
+				    // Grade Band needs its own sort number: the lowest Grade Level inside each band
+				    Banded = Table.Group(Typed, {"Grade Band"}, {{"bandmin", each List.Min([Grade Level]), Int64.Type}}),
+				    Joined = Table.NestedJoin(Typed, {"Grade Band"}, Banded, {"Grade Band"}, "b", JoinKind.LeftOuter),
+				    Expanded = Table.ExpandTableColumn(Joined, "b", {"bandmin"}, {"Grade Band Sort"})
+				in
+				    Expanded
+
+	annotation PBI_ResultType = Table
+

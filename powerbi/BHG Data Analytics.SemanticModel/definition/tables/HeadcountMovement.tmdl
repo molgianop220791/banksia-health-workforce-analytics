@@ -1,0 +1,158 @@
+table HeadcountMovement
+	lineageTag: 74b31a21-1821-4de8-b4a4-9fc9dbd72c05
+
+	column BR
+		dataType: string
+		isHidden
+		lineageTag: 88a90c7c-54fe-4354-8cb4-5672432409f6
+		summarizeBy: none
+		sourceColumn: BR
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location
+		dataType: string
+		isHidden
+		lineageTag: 8a86c9a2-7497-4da4-a093-f547f758650e
+		summarizeBy: none
+		sourceColumn: Location
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bus Group'
+		dataType: string
+		isHidden
+		lineageTag: e270f3fd-0d86-4fbb-996d-5ad4886175fd
+		summarizeBy: none
+		sourceColumn: Bus Group
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SET
+		dataType: string
+		isHidden
+		lineageTag: b4a783d0-7638-450b-8ad1-e928713b7e1d
+		summarizeBy: none
+		sourceColumn: SET
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dpt
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c8d5bdbb-37cb-40d2-83d6-bd809a15cbb5
+		summarizeBy: sum
+		sourceColumn: Dpt
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Grade
+		dataType: string
+		isHidden
+		lineageTag: 597a1263-2395-4e43-bf3e-4e8c369c273a
+		summarizeBy: none
+		sourceColumn: Grade
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Emp Category'
+		dataType: string
+		isHidden
+		lineageTag: 31d4b583-8ad1-487e-b4bb-fc6e32840cb9
+		summarizeBy: none
+		sourceColumn: Emp Category
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Company Category'
+		dataType: string
+		isHidden
+		lineageTag: b5a69c70-c549-4441-8b06-8d1f41ef99ef
+		summarizeBy: none
+		sourceColumn: Company Category
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Company Code'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 04b700e2-e07f-4e49-bf12-6e6cb37745bd
+		summarizeBy: none
+		sourceColumn: Company Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Company Name'
+		dataType: string
+		isHidden
+		lineageTag: 0b6da56a-419d-4c10-951d-5f4f62c36c06
+		summarizeBy: none
+		sourceColumn: Company Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Period Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0cfc2f30-2d69-4742-8a7b-0aa2507a1803
+		summarizeBy: none
+		sourceColumn: Period Key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Movement Code'
+		dataType: string
+		isHidden
+		lineageTag: 1d60590e-591e-4ac9-87a6-5b659ce91aed
+		summarizeBy: none
+		sourceColumn: Movement Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Headcount
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9fcd1af2-3d5b-4104-b7cd-4d2ae77982d1
+		summarizeBy: sum
+		sourceColumn: Headcount
+
+		annotation SummarizationSetBy = Automatic
+
+	partition HeadcountMovement = m
+		mode: import
+		queryGroup: '04 Factual'
+		source =
+				let
+				  Source = stg_HeadcountUnpivot
+				in
+				  Source
+
+	annotation PBI_ResultType = Table
+

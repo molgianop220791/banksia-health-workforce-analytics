@@ -1,0 +1,84 @@
+table Location
+	lineageTag: 636a9733-e5d8-4378-883a-278fde2774b2
+
+	column Location
+		dataType: string
+		isHidden
+		lineageTag: 16c92b5a-91a3-4235-bfc7-bbe1c91c7c4d
+		summarizeBy: none
+		sourceColumn: Location
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		lineageTag: f1273ee8-f894-4229-ac01-b636c9b4d1d5
+		dataCategory: Place
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'State Code'
+		dataType: string
+		lineageTag: d4b70877-53b2-4442-ad3a-12d4891fe8e1
+		summarizeBy: none
+		sourceColumn: State Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 1e0baaab-9f7c-46c3-9038-a6386f670c7a
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Metro or Regional'
+		dataType: string
+		lineageTag: 0dff0681-46bc-4bdd-b9e1-e65cf66a38d1
+		summarizeBy: none
+		sourceColumn: Metro or Regional
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 6a75d410-7bf7-4dda-b51d-07e644248646
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Location = m
+		mode: import
+		queryGroup: '03 Dimension'
+		source =
+				let
+				    Source = src_MappingBook,
+				    Sheet = Source{[Item="Location Mapping", Kind="Sheet"]}[Data],
+				    Promoted = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),
+				    Renamed = Table.RenameColumns(Promoted, {
+				        {"BHG_SITE_NAME", "Site"},
+				        {"BHG_STATE_CODE", "State Code"},
+				        {"BHG_STATE_NAME", "State"},
+				        {"BHG_METRO_REGIONAL", "Metro or Regional"},
+				        {"BHG_COUNTRY", "Country"}
+				    }),
+				    Typed = Table.TransformColumnTypes(Renamed, {
+				        {"Location", type text}, {"Site", type text}, {"State Code", type text},
+				        {"State", type text}, {"Metro or Regional", type text}, {"Country", type text}
+				    }),
+				    Validated = if Table.RowCount(Typed) = 26 and List.NonNullCount(Typed[State]) = 26
+				                then Typed
+				                else error "Location mapping is incomplete. Expected 26 fully populated rows."
+				in
+				    Validated
+
+	annotation PBI_ResultType = Table
+

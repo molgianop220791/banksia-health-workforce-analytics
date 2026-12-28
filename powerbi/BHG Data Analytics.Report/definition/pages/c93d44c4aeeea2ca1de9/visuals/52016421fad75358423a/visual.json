@@ -1,0 +1,225 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "52016421fad75358423a",
+  "position": {
+    "x": 24,
+    "y": 224,
+    "z": 8000,
+    "height": 620,
+    "width": 760,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Purpose, owner and refresh",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#25554A",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Monthly workforce movement report for the Chief People Officer, Chief Nursing Officer, Board Audit and Risk Committee and Divisional General Managers. Owner: People Analytics. Refreshed monthly after the HRIS extract lands.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1A1A1A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Data sources",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#25554A",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "HRIS monthly workforce extract (SQL Server, hr.FactHeadcountMovement). People Analytics mapping workbook (Excel). Movement type reference (CSV). Period dimension generated in Power Query.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1A1A1A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Measure definitions",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#25554A",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Opening Headcount: workforce at the start of the period. Closing Headcount: workforce at the end of the period. Commencements: new starters. Separations: departures including early retirement, shown positive. Net Movement: closing less opening.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1A1A1A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Turnover Rate: separations divided by opening headcount. Annualised Turnover: turnover rate multiplied by 12. Commencement Rate: commencements divided by opening headcount. Replacement Ratio: commencements divided by separations.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1A1A1A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Direct Workforce and Outsourced Workforce: closing headcount by workforce type. Outsourced Dependency: outsourced divided by closing headcount.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1A1A1A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Sign convention",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#25554A",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Separations and early retirements are stored negative in the source, which is correct for a reconciliation. This report shows them as positive numbers of people who left.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1A1A1A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Contact",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#25554A",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Questions about this report: People Analytics, Group People and Culture.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1A1A1A"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

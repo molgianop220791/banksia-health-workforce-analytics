@@ -1,0 +1,85 @@
+table Division
+	lineageTag: b0b8b9e4-31c1-4e87-954d-d9237fd62aee
+
+	column 'Bus Group'
+		dataType: string
+		isHidden
+		lineageTag: 17f78a42-4515-4f38-8c68-aac84ab4e0ac
+		summarizeBy: none
+		sourceColumn: Bus Group
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Division
+		dataType: string
+		lineageTag: f440afd7-80f5-42c1-b650-dd68d9c41ca2
+		summarizeBy: none
+		sourceColumn: Division
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Care Setting Code'
+		dataType: string
+		lineageTag: 0987739a-de6f-45a4-988c-2666518324f1
+		summarizeBy: none
+		sourceColumn: Care Setting Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Division Type'
+		dataType: string
+		lineageTag: 6f015bfb-e6c0-47c0-9987-4b1938c6b202
+		summarizeBy: none
+		sourceColumn: Division Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Care Setting'
+		dataType: string
+		lineageTag: 3cd039e9-a7f3-4b11-b2e3-1c99cd819bd2
+		summarizeBy: none
+		sourceColumn: Care Setting
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segment
+		dataType: string
+		lineageTag: 47b7d3b6-c9b5-4112-ae84-f905f15f67c2
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Division = m
+		mode: import
+		queryGroup: '03 Dimension'
+		source =
+				let
+				    Book = src_MappingBook,
+				
+				    Div = Table.PromoteHeaders(Book{[Item="Division Mapping", Kind="Sheet"]}[Data], [PromoteAllScalars=true]),
+				    CareSet = Table.PromoteHeaders(Book{[Item="Care Setting Mapping", Kind="Sheet"]}[Data], [PromoteAllScalars=true]),
+				
+				    Merged = Table.NestedJoin(Div, {"BHG_SET_CODE"}, CareSet, {"SET"}, "cs", JoinKind.LeftOuter),
+				    Expanded = Table.ExpandTableColumn(Merged, "cs",
+				        {"BHG_CARE_SETTING", "BHG_SEGMENT"}, {"Care Setting", "Segment"}),
+				
+				    Renamed = Table.RenameColumns(Expanded, {
+				        {"BHG_DIVISION_NAME", "Division"},
+				        {"BHG_SET_CODE", "Care Setting Code"},
+				        {"BHG_DIVISION_TYPE", "Division Type"}
+				    }),
+				    Typed = Table.TransformColumnTypes(Renamed, {
+				        {"Bus Group", type text}, {"Division", type text}, {"Care Setting Code", type text},
+				        {"Division Type", type text}, {"Care Setting", type text}, {"Segment", type text}
+				    }),
+				    Validated = if Table.RowCount(Typed) = 37 and List.NonNullCount(Typed[Care Setting]) = 37
+				                then Typed
+				                else error "Division mapping failed. Expected 37 rows with a care setting on every row."
+				in
+				    Validated
+
+	annotation PBI_ResultType = Table
+

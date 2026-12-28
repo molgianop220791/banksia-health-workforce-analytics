@@ -1,0 +1,242 @@
+expression pLocalPath =
+		let
+		    Source = "C:\path\to\BHG DataSets\" meta [IsParameterQuery = true, IsParameterQueryRequired = false, Type = type text]
+		in
+		    Source
+	lineageTag: 7fb48dee-524c-4214-ae0a-fa0d32301e91
+	queryGroup: '00 Parameter'
+
+	annotation PBI_ResultType = Text
+
+expression pPeriodKey =
+		let
+		    Source = 202002 meta [IsParameterQuery = true, IsParameterQueryRequired = false, Type = type any]
+		in
+		    Source
+	lineageTag: 9b4311c8-2e55-41a3-8d7e-a6bf6426c051
+	queryGroup: '00 Parameter'
+
+	annotation PBI_ResultType = Number
+
+expression rowafter =
+		let
+		    Source = Table.RowCount(stg_HeadcountUnpivot)
+		in
+		    Source
+	lineageTag: a1eb5edb-86c5-4550-aaa8-0d1c835f8586
+	queryGroup: '99 Check'
+
+	annotation PBI_ResultType = Number
+
+expression rowbefore =
+		let
+		    Source = src_HeadcountFact,
+		
+		    Typed = Table.TransformColumnTypes(Source, {
+		        {"BR", type text},
+		        {"Location", type text},
+		        {"Bus Group", type text},
+		        {"SET", type text},
+		        {"Dpt", Int64.Type},
+		        {"Grade", type text},
+		        {"Emp Category", type text},
+		        {"Company Category", type text},
+		        {"Company Code", Int64.Type},
+		        {"Company Name", type text},
+		        {"Jan-20", Int64.Type},
+		        {"Hiring", Int64.Type},
+		        {"Exit", Int64.Type},
+		        {"ERS", Int64.Type},
+		        {"Adj", Int64.Type},
+		        {"Feb-20", Int64.Type}
+		    }),
+		
+		    // Safety check: Opening + movements - Closing must be 0 on every row
+		    RecoCheck = Table.AddColumn(Typed, "Reco Check",
+		        each [#"Jan-20"] + [Hiring] + [Exit] + [ERS] + [Adj] - [#"Feb-20"], Int64.Type),
+		    RecoValidated = if List.Max(List.Transform(RecoCheck[Reco Check], Number.Abs)) = 0
+		                    then Table.RemoveColumns(RecoCheck, {"Reco Check"})
+		                    else error "Movement reconciliation failed. Opening plus movements does not equal closing.",
+		
+		    // No period in the source, so we stamp one on
+		    AddPeriod = Table.AddColumn(RecoValidated, "Period Key", each pPeriodKey, Int64.Type),
+		
+		    // The unpivot: the 6 number columns become rows
+		    Unpivoted = Table.UnpivotOtherColumns(
+		        AddPeriod,
+		        {"BR","Location","Bus Group","SET","Dpt","Grade","Emp Category",
+		         "Company Category","Company Code","Company Name","Period Key"},
+		        "Movement Code", "Headcount"
+		    ),
+		
+		    TypedOut = Table.TransformColumnTypes(Unpivoted, {
+		        {"Movement Code", type text}, {"Headcount", Int64.Type}
+		    }),
+		  #"Counted rows" = Table.RowCount(TypedOut)
+		in
+		    #"Counted rows"
+	lineageTag: 59e84916-6abd-4274-a890-59ced0a45779
+	queryGroup: '99 Check'
+
+	annotation PBI_ResultType = Number
+
+expression sixsums =
+		let
+		    Source = stg_HeadcountUnpivot,
+		    Grouped = Table.Group(Source, {"Movement Code"}, {{"Total", each List.Sum([Headcount]), Int64.Type}})
+		in
+		    Grouped
+	lineageTag: d14c0705-3196-4176-9e4d-c633aab40035
+	queryGroup: '99 Check'
+
+	annotation PBI_ResultType = Table
+
+expression src_HeadcountFact =
+		let
+		    Source = Sql.Database(pSqlServer, pSqlDatabase),
+		    Nav = Source{[Schema="hr", Item="FactHeadcountMovement"]}[Data]
+		in
+		    Nav
+	lineageTag: 55ccc8bd-82a2-4ec8-83f9-a88754023032
+	queryGroup: '01 Source'
+
+	annotation PBI_ResultType = Table
+
+expression stg_HeadcountUnpivot =
+		let
+		    Source = src_HeadcountFact,
+		
+		    Typed = Table.TransformColumnTypes(Source, {
+		        {"BR", type text},
+		        {"Location", type text},
+		        {"Bus Group", type text},
+		        {"SET", type text},
+		        {"Dpt", Int64.Type},
+		        {"Grade", type text},
+		        {"Emp Category", type text},
+		        {"Company Category", type text},
+		        {"Company Code", Int64.Type},
+		        {"Company Name", type text},
+		        {"Jan-20", Int64.Type},
+		        {"Hiring", Int64.Type},
+		        {"Exit", Int64.Type},
+		        {"ERS", Int64.Type},
+		        {"Adj", Int64.Type},
+		        {"Feb-20", Int64.Type}
+		    }),
+		
+		    // Safety check: Opening + movements - Closing must be 0 on every row
+		    RecoCheck = Table.AddColumn(Typed, "Reco Check",
+		        each [#"Jan-20"] + [Hiring] + [Exit] + [ERS] + [Adj] - [#"Feb-20"], Int64.Type),
+		    RecoValidated = if List.Max(List.Transform(RecoCheck[Reco Check], Number.Abs)) = 0
+		                    then Table.RemoveColumns(RecoCheck, {"Reco Check"})
+		                    else error "Movement reconciliation failed. Opening plus movements does not equal closing.",
+		
+		    // No period in the source, so we stamp one on
+		    AddPeriod = Table.AddColumn(RecoValidated, "Period Key", each pPeriodKey, Int64.Type),
+		
+		    // The unpivot: the 6 number columns become rows
+		    Unpivoted = Table.UnpivotOtherColumns(
+		        AddPeriod,
+		        {"BR","Location","Bus Group","SET","Dpt","Grade","Emp Category",
+		         "Company Category","Company Code","Company Name","Period Key"},
+		        "Movement Code", "Headcount"
+		    ),
+		
+		    TypedOut = Table.TransformColumnTypes(Unpivoted, {
+		        {"Movement Code", type text}, {"Headcount", Int64.Type}
+		    }),
+		
+		    // Remove zero rows AFTER the unpivot
+		    RemovedZeros = Table.SelectRows(TypedOut, each [Headcount] <> 0)
+		in
+		    RemovedZeros
+	lineageTag: bed170f7-1839-4ea5-9435-ac97ef704ec3
+	queryGroup: '02 Staging'
+
+	annotation PBI_ResultType = Table
+
+expression test_ReconFail =
+		let
+		    Source = src_HeadcountFact,
+		
+		    Typed = Table.TransformColumnTypes(Source, {
+		        {"BR", type text},
+		        {"Location", type text},
+		        {"Bus Group", type text},
+		        {"SET", type text},
+		        {"Dpt", Int64.Type},
+		        {"Grade", type text},
+		        {"Emp Category", type text},
+		        {"Company Category", type text},
+		        {"Company Code", Int64.Type},
+		        {"Company Name", type text},
+		        {"Jan-20", Int64.Type},
+		        {"Hiring", Int64.Type},
+		        {"Exit", Int64.Type},
+		        {"ERS", Int64.Type},
+		        {"Adj", Int64.Type},
+		        {"Feb-20", Int64.Type}
+		    }),
+		    Tampered = Table.TransformColumns(Typed, {{"Feb-20", each _ + 1, Int64.Type}}),
+		    // Safety check: Opening + movements - Closing must be 0 on every row
+		    RecoCheck = Table.AddColumn(Tampered, "Reco Check",
+		        each [#"Jan-20"] + [Hiring] + [Exit] + [ERS] + [Adj] - [#"Feb-20"], Int64.Type),
+		    RecoValidated = if List.Max(List.Transform(RecoCheck[Reco Check], Number.Abs)) = 0
+		                    then Table.RemoveColumns(RecoCheck, {"Reco Check"})
+		                    else error "Movement reconciliation failed. Opening plus movements does not equal closing.",
+		
+		    // No period in the source, so we stamp one on
+		    AddPeriod = Table.AddColumn(RecoValidated, "Period Key", each pPeriodKey, Int64.Type),
+		
+		    // The unpivot: the 6 number columns become rows
+		    Unpivoted = Table.UnpivotOtherColumns(
+		        AddPeriod,
+		        {"BR","Location","Bus Group","SET","Dpt","Grade","Emp Category",
+		         "Company Category","Company Code","Company Name","Period Key"},
+		        "Movement Code", "Headcount"
+		    ),
+		
+		    TypedOut = Table.TransformColumnTypes(Unpivoted, {
+		        {"Movement Code", type text}, {"Headcount", Int64.Type}
+		    }),
+		
+		    // Remove zero rows AFTER the unpivot
+		    RemovedZeros = Table.SelectRows(TypedOut, each [Headcount] <> 0)
+		in
+		    RemovedZeros
+	lineageTag: c6769ced-d819-49e7-8c8d-799b18929af2
+	queryGroup: '99 Check'
+
+	annotation PBI_ResultType = Exception
+
+expression pSqlServer =
+		let
+		    Source = "YOUR_SERVER\SQLEXPRESS" meta [IsParameterQuery = true, IsParameterQueryRequired = false, Type = type text]
+		in
+		    Source
+	lineageTag: 2610c4ac-c68e-4f5b-a01e-268c1653e8d7
+	queryGroup: '00 Parameter'
+
+	annotation PBI_ResultType = Text
+
+expression pSqlDatabase =
+		let
+		    Source = "BanksiaHealth" meta [IsParameterQuery = true, IsParameterQueryRequired = false, Type = type text]
+		in
+		    Source
+	lineageTag: 41b2dfae-341f-41f0-803c-0763a86ddb04
+	queryGroup: '00 Parameter'
+
+	annotation PBI_ResultType = Text
+
+expression src_MappingBook =
+		let
+		    Book = Excel.Workbook(File.Contents(pLocalPath & "BHG_Workforce_Mapping.xlsx"), null, true)
+		in
+		    Book
+	lineageTag: 9c0cac97-e29b-4261-a80e-0e548584fbfb
+	queryGroup: '01 Source'
+
+	annotation PBI_ResultType = Table
+

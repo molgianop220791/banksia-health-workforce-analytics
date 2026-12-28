@@ -1,0 +1,289 @@
+table _Measures
+	lineageTag: c522b14f-39dc-40e7-9feb-06b1692b5ca1
+
+	/// Workforce at the start of the reporting period. Group total 16,215
+	measure 'Opening Headcount' =
+			
+			CALCULATE (
+			    SUM ( HeadcountMovement[Headcount] ),
+			    MovementType[Movement Type] = "Opening Headcount"
+			)
+		formatString: #,##0
+		displayFolder: 01 Headcount
+		lineageTag: 76f7da67-90fb-4df7-a712-f4bf89805e49
+
+	/// Group total 16,224. This is the headline headcount figure.
+	measure 'Closing Headcount' =
+			
+			CALCULATE (
+			    SUM ( HeadcountMovement[Headcount] ),
+			    MovementType[Movement Type] = "Closing Headcount"
+			)
+		formatString: #,##0
+		displayFolder: 01 Headcount
+		lineageTag: 15cd8d47-8f3e-43cf-9b11-c94a1976a925
+
+	/// Simple average of opening and closing headcount
+	measure 'Average Headcount' =
+			
+			DIVIDE ( [Opening Headcount] + [Closing Headcount], 2 )
+		formatString: #,##0
+		displayFolder: 01 Headcount
+		lineageTag: c285b956-68a4-4cc3-a13a-b2f073ca283a
+
+	/// Change in headcount across the period. Group total +9
+	measure 'Net Movement' =
+			
+			[Closing Headcount] - [Opening Headcount]
+		formatString: +#,##0;-#,##0;0
+		displayFolder: 01 Headcount
+		lineageTag: 7aac7251-25a7-4269-8aa3-101ea4c7f7b8
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	/// Net movement as a percentage of opening headcount. Group total 0.06%
+	measure 'Net Growth Rate' =
+			
+			DIVIDE ( [Net Movement], [Opening Headcount] )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 01 Headcount
+		lineageTag: 0ed999bf-0182-4cf3-ad8c-5a1e119004af
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	/// New starters during the period. Group total 208
+	measure Commencements =
+			
+			CALCULATE (
+			    SUM ( HeadcountMovement[Headcount] ),
+			    MovementType[Movement Type] = "Commencements"
+			)
+		formatString: #,##0
+		displayFolder: 02 Movement
+		lineageTag: 3cae9c79-2b83-4ec9-ad80-0b5b10d3bbf7
+
+	/// All departures, reported as a positive number. Group total 189
+	measure Separations =
+			
+			-1 * CALCULATE (
+			    SUM ( HeadcountMovement[Headcount] ),
+			    MovementType[Movement Type] IN { "Separations", "Early Retirement" }
+			)
+		formatString: #,##0
+		displayFolder: 02 Movement
+		lineageTag: d12b44ac-8ce0-43f7-a077-844875b924cc
+
+	/// Group total 178
+	measure 'Standard Separations' =
+			
+			-1 * CALCULATE (
+			    SUM ( HeadcountMovement[Headcount] ),
+			    MovementType[Movement Type] = "Separations"
+			)
+		formatString: #,##0
+		displayFolder: 02 Movement
+		lineageTag: fa624e7b-ac31-4880-8248-8cdcdf940079
+
+	/// Group total 11
+	measure 'Early Retirements' =
+			
+			-1 * CALCULATE (
+			    SUM ( HeadcountMovement[Headcount] ),
+			    MovementType[Movement Type] = "Early Retirement"
+			)
+		formatString: #,##0
+		displayFolder: 02 Movement
+		lineageTag: 4027ef4b-c233-4ba6-8c2f-d093b1130796
+
+	/// Corrections, transfers and reclassifications. Group total -10. Keeps its natural sign because it can go either way
+	measure Adjustments =
+			
+			CALCULATE (
+			    SUM ( HeadcountMovement[Headcount] ),
+			    MovementType[Movement Type] = "Adjustments"
+			)
+		formatString: +#,##0;-#,##0;0
+		displayFolder: 02 Movement
+		lineageTag: 97d9b104-6056-4415-a97c-6a5943ab34cd
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	/// Net of all movements, keeping source signs. Group total +9.
+	measure 'Total Movement' =
+			
+			CALCULATE (
+			    SUM ( HeadcountMovement[Headcount] ),
+			    MovementType[Movement Category] = "Movement"
+			)
+		formatString: +#,##0;-#,##0;0
+		displayFolder: 02 Movement
+		lineageTag: b953c24e-8a64-49d8-91c2-38fa8a9cf1cb
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	/// Separations as a share of opening workforce, for the reporting month. Group rate 1.17%.
+	measure 'Turnover Rate' =
+			
+			DIVIDE ( [Separations], [Opening Headcount] )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 03 Turnover and Retention
+		lineageTag: 0552b641-32ec-42e5-8814-52214fbba86f
+
+	/// Monthly turnover projected across twelve months. Assumes February is representative, which is an assumption, not a fact.
+	measure 'Annualised Turnover' =
+			
+			[Turnover Rate] * 12
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 03 Turnover and Retention
+		lineageTag: c261041b-a400-4cdc-8f72-2990442e82c5
+
+	/// Commencements as a share of opening workforce. Group rate 1.28%.
+	measure 'Commencement Rate' =
+			
+			DIVIDE ( [Commencements], [Opening Headcount] )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 03 Turnover and Retention
+		lineageTag: 41be8694-7533-42e5-a14a-44f027fc7353
+
+	/// Commencements per departure. Above 1.00 means hiring is outpacing attrition. Group ratio 1.10.
+	measure 'Replacement Ratio' =
+			
+			DIVIDE ( [Commencements], [Separations] )
+		formatString: 0.00
+		displayFolder: 03 Turnover and Retention
+		lineageTag: 1882c4d5-ee27-4793-b53c-81d66a339801
+
+	/// How far this segment sits above or below the 1.17% group rate. Positive is worse.
+	measure 'Turnover vs Group' =
+			
+			[Turnover Rate] - CALCULATE ( [Turnover Rate], REMOVEFILTERS () )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 03 Turnover and Retention
+		lineageTag: 624d56bc-60e8-4385-aa04-4eb0e6f92fc2
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	/// Share of all group separations attributable to the current selection.
+	measure 'Separation Concentration' =
+			
+			DIVIDE (
+			    [Separations],
+			    CALCULATE ( [Separations], REMOVEFILTERS () )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 03 Turnover and Retention
+		lineageTag: 8cdc5c20-4b00-4c8f-8b01-31f6e126837c
+
+	/// Flags any segment with 500 or more people reporting zero separations. See DQ-09.
+	measure 'Turnover Data Reliable' =
+			
+			VAR Hc = [Closing Headcount]
+			VAR Sep = [Separations]
+			RETURN
+			    IF ( Hc >= 500 && Sep = 0, "Review", "OK" )
+		displayFolder: 03 Turnover and Retention
+		lineageTag: 47b756e6-fe19-4b1a-927d-887850ffbe53
+
+	/// Workers in a direct employment relationship with Banksia, based on closing headcount. Group total 8,713.
+	measure 'Direct Workforce' = CALCULATE ( [Closing Headcount], EmploymentType[Workforce Type] = "Direct" )
+		formatString: #,##0
+		displayFolder: 04 Workforce Composition
+		lineageTag: 16f9d542-3223-4e29-8d24-198656b9181b
+
+	/// Workers engaged through labour hire providers, based on closing headcount. Group total 7,511.
+	measure 'Outsourced Workforce' = CALCULATE ( [Closing Headcount], EmploymentType[Workforce Type] = "Outsourced" )
+		formatString: #,##0
+		displayFolder: 04 Workforce Composition
+		lineageTag: b560189a-be71-454d-9629-89c125d967cc
+
+	/// Share of workforce engaged through labour hire providers. Group rate 46.3%. Drives Banksia's Modern Slavery Act 2018 reporting scope.
+	measure 'Outsourced Dependency' = DIVIDE ( [Outsourced Workforce], [Closing Headcount] )
+		formatString: 0.0%
+		displayFolder: 04 Workforce Composition
+		lineageTag: 882cac7f-50ab-4992-904d-e1c21c56dc98
+
+	/// Turnover rate for the direct workforce. Group rate 1.10%.
+	measure 'Direct Turnover Rate' = CALCULATE ( [Turnover Rate], EmploymentType[Workforce Type] = "Direct" )
+		formatString: 0.00%
+		displayFolder: 04 Workforce Composition
+		lineageTag: 6a02fbe0-37d3-46d4-92cb-22ee8e2be50d
+
+	/// Turnover rate for the outsourced workforce. Group rate 1.25%. Read alongside Turnover Data Reliable, because outsourced security reports no separations (DQ-09).
+	measure 'Outsourced Turnover Rate' = CALCULATE ( [Turnover Rate], EmploymentType[Workforce Type] = "Outsourced" )
+		formatString: 0.00%
+		displayFolder: 04 Workforce Composition
+		lineageTag: 339ab03e-6dc7-47e1-8db7-9558f601ef95
+
+	/// Closing headcount in clinical divisions. Group total 13,876.
+	measure 'Clinical Workforce' = CALCULATE ( [Closing Headcount], Division[Division Type] = "Clinical" )
+		formatString: #,##0
+		displayFolder: 04 Workforce Composition
+		lineageTag: 4c50752c-1060-47d4-8f92-bbdc1654b015
+
+	/// Clinical workforce as a share of closing headcount. Group rate 85.5%.
+	measure 'Clinical Share' = DIVIDE ( [Clinical Workforce], [Closing Headcount] )
+		formatString: 0.0%
+		displayFolder: 04 Workforce Composition
+		lineageTag: f2bbefd3-3f0e-4307-9c6e-49a3244f0a31
+
+	/// Opening Headcount plus Total Movement minus Closing Headcount. Must return 0 at every level of every hierarchy. Any non zero value means the model has broken the movement equation.
+	measure 'Reconciliation Check' = [Opening Headcount] + [Total Movement] - [Closing Headcount]
+		formatString: #,##0
+		displayFolder: 05 Reconciliation
+		lineageTag: b3fff3e8-a5f8-4b2a-9554-3f30d59f23cd
+
+	/// Plain language version of the reconciliation check. Returns No data when the model is empty. For the information page and report footers.
+	measure 'Reconciliation Status' =
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( [Opening Headcount] ) && ISBLANK ( [Closing Headcount] ), "No data",
+			    [Reconciliation Check] = 0, "Balanced",
+			    "OUT OF BALANCE"
+			)
+		displayFolder: 05 Reconciliation
+		lineageTag: 66d52c0f-27fb-4959-b3d8-b013d181dcb8
+
+	/// Name of the site the page is filtered to. Used as the heading of the Site Detail drill-through page.
+	measure 'Selected Site' = SELECTEDVALUE ( Location[Site], "All sites" )
+		displayFolder: 06 Labels
+		lineageTag: 6d0f3c52-8b1a-4e97-a2c4-51f7e9b03d86
+
+	/// Drives the workforce waterfall. Returns each movement with the sign the waterfall needs, so departures render downward.
+	measure 'Waterfall Value' =
+			SWITCH (
+			    SELECTEDVALUE ( MovementType[Movement Type] ),
+			    "Opening Headcount", [Opening Headcount],
+			    "Commencements", [Commencements],
+			    "Separations", -1 * [Standard Separations],
+			    "Early Retirement", -1 * [Early Retirements],
+			    "Adjustments", [Adjustments],
+			    "Closing Headcount", [Closing Headcount],
+			    BLANK ()
+			)
+		formatString: #,##0;-#,##0;0
+		displayFolder: 05 Reconciliation
+		lineageTag: cc080ba1-dfd3-4f35-8db5-3d4fe295efff
+
+	column Column1
+		dataType: string
+		isHidden
+		lineageTag: 16237051-9107-4e2b-967a-8cc63a29de32
+		summarizeBy: none
+		sourceColumn: Column1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t])
+				in
+				  Source
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

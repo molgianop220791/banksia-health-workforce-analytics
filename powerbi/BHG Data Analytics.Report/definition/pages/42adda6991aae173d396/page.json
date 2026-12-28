@@ -1,0 +1,50 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "42adda6991aae173d396",
+  "displayName": "Site Detail",
+  "displayOption": "FitToPage",
+  "height": 900,
+  "width": 1600,
+  "visibility": "HiddenInViewMode",
+  "type": "Drillthrough",
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "b3f1c07d5a2e4896d071",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Location"
+              }
+            },
+            "Property": "Site"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "e41d7a90c35b4f28a6d2",
+    "type": "Drillthrough",
+    "referenceScope": "Default",
+    "parameters": [
+      {
+        "name": "Param_SiteDrill",
+        "boundFilter": "b3f1c07d5a2e4896d071",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Location"
+              }
+            },
+            "Property": "Site"
+          }
+        }
+      }
+    ]
+  }
+}

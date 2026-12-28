@@ -1,0 +1,28 @@
+relationship AutoDetected_97ffe949-b272-4aba-b1db-531a131bc73f
+	fromColumn: HeadcountMovement.Location
+	toColumn: Location.Location
+
+relationship AutoDetected_b06166bc-d595-43e5-a59f-6d804d6aac64
+	fromColumn: HeadcountMovement.'Bus Group'
+	toColumn: Division.'Bus Group'
+
+relationship AutoDetected_0b44b3fc-49a2-4373-b74c-14fd92db24f9
+	fromColumn: HeadcountMovement.Grade
+	toColumn: Grade.Grade
+
+relationship AutoDetected_6e99fa85-428d-4ebf-a8ed-9a1d78d4ac5b
+	fromColumn: HeadcountMovement.'Emp Category'
+	toColumn: EmploymentType.'Emp Category'
+
+relationship AutoDetected_8039790d-838f-43f3-b1c3-89216b570b27
+	fromColumn: HeadcountMovement.'Company Code'
+	toColumn: Entity.'Company Code'
+
+relationship AutoDetected_d130e1b0-0ecb-4b67-a943-2bf44705cbd1
+	fromColumn: HeadcountMovement.'Period Key'
+	toColumn: Period.'Period Key'
+
+relationship AutoDetected_64b9a03e-cc1d-416a-b508-2eee792cdab3
+	fromColumn: HeadcountMovement.'Movement Code'
+	toColumn: MovementType.'Movement Code'
+

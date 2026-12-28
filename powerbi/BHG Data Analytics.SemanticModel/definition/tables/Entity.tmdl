@@ -1,0 +1,77 @@
+table Entity
+	lineageTag: 455bcc55-4d05-4f08-b715-7ebd2ed406fd
+
+	column 'Company Code'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 883260cc-44a4-4f75-a7e1-abdfe919f2e4
+		summarizeBy: none
+		sourceColumn: Company Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Legal Entity'
+		dataType: string
+		lineageTag: 2cdeaf52-b794-4587-a00a-eebb2c82f880
+		summarizeBy: none
+		sourceColumn: Legal Entity
+		sortByColumn: 'Entity Sort'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 03378a05-8826-47e3-ae30-8b14acbf9525
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Currency
+		dataType: string
+		lineageTag: 55b7f9da-c2e2-40b8-b8fd-56f63a6f5732
+		summarizeBy: none
+		sourceColumn: Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reporting Region'
+		dataType: string
+		lineageTag: 2dbf15c0-dae3-4a67-ac8b-fe53acb34013
+		summarizeBy: none
+		sourceColumn: Reporting Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Entity Sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 85fef791-d6fe-45f2-84dd-e5ada7bd21b5
+		summarizeBy: none
+		sourceColumn: Entity Sort
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Entity = m
+		mode: import
+		queryGroup: '03 Dimension'
+		source =
+				let
+				  Source = src_MappingBook,
+				  #"Navigation 1" = Source{[Item = "Entity Mapping", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(#"Navigation 1", [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Company Code", Int64.Type}, {"BHG_LEGAL_ENTITY", type text}, {"BHG_COUNTRY", type text}, {"BHG_CURRENCY", type text}, {"BHG_REPORTING_REGION", type text}, {"BHG_ENTITY_SORT", Int64.Type}}, "en-US"),
+				  #"Renamed columns" = Table.RenameColumns(#"Changed column type", {{"BHG_LEGAL_ENTITY", "Legal Entity"}, {"BHG_COUNTRY", "Country"}, {"BHG_CURRENCY", "Currency"}, {"BHG_REPORTING_REGION", "Reporting Region"}, {"BHG_ENTITY_SORT", "Entity Sort"}})
+				in
+				  #"Renamed columns"
+
+	annotation PBI_ResultType = Table
+

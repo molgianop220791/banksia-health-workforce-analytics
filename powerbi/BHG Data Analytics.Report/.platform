@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "BHG Data Analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "40ec00b9-167f-4ac1-984c-3b8641fcda80"
+  }
+}

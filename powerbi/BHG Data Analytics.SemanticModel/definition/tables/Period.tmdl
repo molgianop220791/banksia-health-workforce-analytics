@@ -1,0 +1,148 @@
+table Period
+	lineageTag: 98227541-79ea-4d8e-9e10-befb406ea43f
+
+	column 'Period Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 046709e2-6828-49e7-8125-4a2b80e69d90
+		summarizeBy: none
+		sourceColumn: Period Key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Period Name'
+		dataType: string
+		lineageTag: 2994b0a7-6541-449b-a886-7487d93882bb
+		summarizeBy: none
+		sourceColumn: Period Name
+		sortByColumn: 'Period Key'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Period Start Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0e5cde38-9dfb-48b1-bcef-7ac6af06fd71
+		summarizeBy: none
+		sourceColumn: Period Start Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Period End Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5e55b550-4abe-44c6-995b-25f3623a9443
+		summarizeBy: none
+		sourceColumn: Period End Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Calendar Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4eb1df90-ac26-4ce4-90d3-d4673c27f8a6
+		summarizeBy: none
+		sourceColumn: Calendar Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Calendar Month'
+		dataType: int64
+		formatString: 0
+		lineageTag: 119019b9-9176-4c6c-b983-fc7a4ae88229
+		summarizeBy: none
+		sourceColumn: Calendar Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FY Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8ab9bd12-1c1e-4ef9-97b2-e0d77dcf1192
+		summarizeBy: none
+		sourceColumn: FY Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Financial Year'
+		dataType: string
+		lineageTag: c8912b86-44e5-4312-af68-d42a55c0afa6
+		summarizeBy: none
+		sourceColumn: Financial Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Financial Quarter'
+		dataType: string
+		lineageTag: 7954547a-00d1-429f-8729-77544469b5fe
+		summarizeBy: none
+		sourceColumn: Financial Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FY Month Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: ed1f6b5d-ac66-4fa3-93a5-636081fc5591
+		summarizeBy: none
+		sourceColumn: FY Month Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days In Period'
+		dataType: int64
+		formatString: 0
+		lineageTag: c4b6fdeb-0d08-4781-b2c6-4200474ac3d6
+		summarizeBy: none
+		sourceColumn: Days In Period
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Period = m
+		mode: import
+		queryGroup: '03 Dimension'
+		source =
+				let
+				    // One row per period. Release two just adds more records to this list.
+				    Periods = {
+				        [Key = pPeriodKey, Name = "Feb 2020", StartDate = #date(2020,2,1), EndDate = #date(2020,2,29)]
+				    },
+				    AsTable = Table.FromRecords(Periods),
+				    TypedBase = Table.TransformColumnTypes(AsTable, {
+				        {"Key", Int64.Type}, {"Name", type text}, {"StartDate", type date}, {"EndDate", type date}
+				    }),
+				
+				    AddYear = Table.AddColumn(TypedBase, "Calendar Year", each Date.Year([EndDate]), Int64.Type),
+				    AddMonth = Table.AddColumn(AddYear, "Calendar Month", each Date.Month([EndDate]), Int64.Type),
+				
+				    // Australian financial year runs 1 July to 30 June
+				    AddFYNum = Table.AddColumn(AddMonth, "FY Number",
+				        each if [Calendar Month] >= 7 then [Calendar Year] + 1 else [Calendar Year], Int64.Type),
+				    AddFY = Table.AddColumn(AddFYNum, "Financial Year",
+				        each "FY" & Text.From([FY Number] - 1) & "-" & Text.End(Text.From([FY Number]), 2), type text),
+				    AddFQ = Table.AddColumn(AddFY, "Financial Quarter",
+				        each "Q" & Text.From(Number.RoundUp(Number.Mod([Calendar Month] + 5, 12) / 3 + 0.0001)), type text),
+				    AddFYMth = Table.AddColumn(AddFQ, "FY Month Number",
+				        each if [Calendar Month] >= 7 then [Calendar Month] - 6 else [Calendar Month] + 6, Int64.Type),
+				
+				    // Calculated from the dates, never typed in. February 2020 has 29 days.
+				    AddDays = Table.AddColumn(AddFYMth, "Days In Period",
+				        each Duration.Days([EndDate] - [StartDate]) + 1, Int64.Type),
+				
+				    Renamed = Table.RenameColumns(AddDays, {
+				        {"Key", "Period Key"}, {"Name", "Period Name"},
+				        {"StartDate", "Period Start Date"}, {"EndDate", "Period End Date"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table
+

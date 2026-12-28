@@ -1,0 +1,51 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-ID
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup '01 Source'
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup '02 Staging'
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup '00 Parameter'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup '99 Check'
+
+	annotation PBI_QueryGroupOrder = 5
+
+queryGroup '03 Dimension'
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup '04 Factual'
+
+	annotation PBI_QueryGroupOrder = 4
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["pSqlServer","pSqlDatabase","pLocalPath","pPeriodKey","src_HeadcountFact","stg_HeadcountUnpivot","rowafter","rowbefore","sixsums","src_MappingBook","HeadcountMovement","Location","Division","Grade","EmploymentType","MovementType","Entity","Period","test_ReconFail","_Measures"]
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table Location
+ref table Division
+ref table Grade
+ref table EmploymentType
+ref table Entity
+ref table HeadcountMovement
+ref table MovementType
+ref table Period
+ref table _Measures
+
+ref cultureInfo en-US
+

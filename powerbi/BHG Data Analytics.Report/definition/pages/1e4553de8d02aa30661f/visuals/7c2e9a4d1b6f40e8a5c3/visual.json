@@ -1,0 +1,170 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "7c2e9a4d1b6f40e8a5c3",
+  "position": {
+    "x": 24,
+    "y": 224,
+    "z": 17500,
+    "height": 104,
+    "width": 1552,
+    "tabOrder": 17500
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Key insights",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#25554A",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Flat headcount hides churn. ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1A1A1A",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Net movement is +9, but 208 people joined and 189 left in one month.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1A1A1A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Senior nurses are leaving faster. ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1A1A1A",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Registered Nurse Level 3 turnover is about 1.5 times Level 1 (1.68% vs 1.12%), a safe staffing risk.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1A1A1A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Turnover is understated. ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1A1A1A",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "46.3% of the workforce is outsourced, and outsourced security (3,791 people) reports no separations.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1A1A1A"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Key insights for February 2020.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

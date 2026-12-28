@@ -1,0 +1,92 @@
+table MovementType
+	lineageTag: b5579551-768e-4c91-a4b1-ee9390cdbf68
+
+	column 'Movement Code'
+		dataType: string
+		isHidden
+		lineageTag: a0d5e1cb-3f82-46be-b61e-739af2207a9f
+		summarizeBy: none
+		sourceColumn: Movement Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Movement Category'
+		dataType: string
+		lineageTag: bd9323c9-0044-4a36-bce2-0a651660253a
+		summarizeBy: none
+		sourceColumn: Movement Category
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sign Convention'
+		dataType: string
+		lineageTag: 3fdff7f2-9684-4ac5-a3a8-d4255eef952a
+		summarizeBy: none
+		sourceColumn: Sign Convention
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Movement Sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d2e7fbc8-3d3c-409a-9c62-3849d781a3b5
+		summarizeBy: none
+		sourceColumn: Movement Sort
+
+		changedProperty = SortByColumn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Movement Description'
+		dataType: string
+		lineageTag: 0a3285fb-2ec2-46f2-b75b-9fc008e4234a
+		summarizeBy: none
+		sourceColumn: Movement Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Movement Type'
+		dataType: string
+		lineageTag: 7715cb33-a6a0-447f-b259-c0877f97700a
+		summarizeBy: none
+		sourceColumn: Movement Type
+		sortByColumn: 'Movement Sort'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MovementType = m
+		mode: import
+		queryGroup: '03 Dimension'
+		source =
+				let
+				    Source = Csv.Document(
+				        File.Contents(pLocalPath & "BHG_MovementType_Ref.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Renamed = Table.RenameColumns(Promoted, {
+				        {"MOVEMENT_CODE", "Movement Code"},
+				        {"MOVEMENT_TYPE", "Movement Type"},
+				        {"MOVEMENT_CATEGORY", "Movement Category"},
+				        {"SIGN_CONVENTION", "Sign Convention"},
+				        {"SORT_ORDER", "Movement Sort"},
+				        {"DESCRIPTION", "Movement Description"}
+				    }, MissingField.Ignore),
+				    Typed = Table.TransformColumnTypes(Renamed, {
+				        {"Movement Code", type text}, {"Movement Type", type text},
+				        {"Movement Category", type text}, {"Sign Convention", type text},
+				        {"Movement Sort", Int64.Type}
+				    })
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

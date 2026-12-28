@@ -1,0 +1,138 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 671.58046622790755,
+        "y": 197.3258123656677
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 804.36017046884854,
+            "y": 856.85385788080816
+          },
+          "nodeIndex": "Division",
+          "nodeLineageTag": "b0b8b9e4-31c1-4e87-954d-d9237fd62aee",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 536.16158418830048,
+            "y": 852.88141804099541
+          },
+          "nodeIndex": "Grade",
+          "nodeLineageTag": "f370c9d4-9642-4063-99c3-59906591c227",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1557.3259109526543,
+            "y": 515.6962331450286
+          },
+          "nodeIndex": "Location",
+          "nodeLineageTag": "636a9733-e5d8-4378-883a-278fde2774b2",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1068.4979712697855,
+            "y": 862.89519812108915
+          },
+          "nodeIndex": "EmploymentType",
+          "nodeLineageTag": "8baac845-6a7c-4bc3-9dca-b0651d82bdbd",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 892.91509542559652,
+            "y": 368.77220993233084
+          },
+          "nodeIndex": "HeadcountMovement",
+          "nodeLineageTag": "74b31a21-1821-4de8-b4a4-9fc9dbd72c05",
+          "size": {
+            "height": 409.9893150201512,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1228.1533712595351,
+            "y": 281.6152967796952
+          },
+          "nodeIndex": "MovementType",
+          "nodeLineageTag": "b5579551-768e-4c91-a4b1-ee9390cdbf68",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 574.96753228711952,
+            "y": 283.95432963861731
+          },
+          "nodeIndex": "Period",
+          "nodeLineageTag": "98227541-79ea-4d8e-9e10-befb406ea43f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1327.1099599531449,
+            "y": 858.49557579837165
+          },
+          "nodeIndex": "Entity",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1575.6464358632743,
+            "y": 199.85903010716473
+          },
+          "nodeIndex": "_Measures",
+          "size": {
+            "height": 72,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 104
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 71.3540724164556,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}
